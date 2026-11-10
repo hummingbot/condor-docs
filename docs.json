@@ -72,9 +72,9 @@
               "getting-started/sessions",
               "examples/market-making-expert",
               "examples/solana-lp",
-              "examples/adaptive-grid-trader",
               "getting-started/first-agent",
-              "condor-agent/agent-builder"
+              "condor-agent/agent-builder",
+              "condor-agent/cloning-and-publishing-agents"
             ]
           },
           {
@@ -242,6 +242,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/examples/adaptive-grid-trader",
+      "destination": "/examples/overview"
+    },
     {
       "source": "/podcast/:slug*",
       "destination": "/videos/:slug*"

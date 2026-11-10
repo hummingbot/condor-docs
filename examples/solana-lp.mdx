@@ -55,25 +55,26 @@ The loop's settings live in its `loop.md`. The Start dialog doesn't show them; o
 | Setting | Default | Meaning |
 |---|---|---|
 | `slots` | 3 | Positions held at once |
-| `capital_per_slot` | unset | SOL per position. **Set this**; see the warning below. |
+| `capital_per_slot` | unset | SOL per position. When unset, each slot gets `min(Total Amount Quote, usable SOL) ÷ slots`; see the warning below. |
 | `base_pct` | 20 | How much of each slot is held in the pool's token. `0` provides SOL only, below the price; `100` provides the token only, above the price; anything between is a two-sided position. |
 | `take_profit_pct` / `stop_loss_pct` | 20 / 20 | Exit thresholds on the slot's net PnL, in percent |
 | `out_of_range_max_sec` | 1800 | Exit a slot that has been out of range this long |
-| `venues` | `meteora,orca,raydium` | DEXes to consider. **Use `meteora,orca`**; see below. |
+| `venues` | `meteora,orca,raydium-clmm` | DEXes to consider, as GeckoTerminal dex ids rather than connector names. Use `raydium-clmm`, not `raydium`; see below. |
+| `autonomous_exit_margin_pct` | 10 | How far beyond the range (percent) an abandoned slot closes itself. Every LP open carries these limits, which live in the executor and fire without the loop. |
 | `ranking_window` | `24h` | Window for fee-yield ranking: `1h`, `6h` or `24h` |
 | `range_width_pct` | `auto` | Position width. `auto` derives it from recent volatility. |
 | `quote_asset` | `SOL` | `SOL` or `USDC` |
 
 <Warning>
-**Set `capital_per_slot` and keep Max Position small.** With `capital_per_slot` unset, each slot takes your wallet's SOL balance divided by `slots`, so a well-funded wallet means large positions. The only hard cap is **Max Position** in the Start dialog, which for this loop is counted in **SOL**, even though the dialog labels it with `$`. For example, with `capital_per_slot: 0.5` and three slots, set Max Position to `1.5`.
+**Size positions deliberately and keep Max Position small.** With `capital_per_slot` unset, each slot gets `min(Total Amount Quote, usable SOL) ÷ slots`. The default Total Amount Quote is 1 SOL, so 3 slots are about 0.33 SOL each. Raise **Total Amount Quote** or set `capital_per_slot` for bigger positions. The only hard cap is **Max Position** in the Start dialog, which for this loop is counted in **SOL**, even though the dialog labels it with `$`. For example, with `capital_per_slot: 0.5` and three slots, set Max Position to `1.5`.
 </Warning>
 
 <Warning>
-**Use `venues: meteora,orca`.** The pool scanner looks up Raydium's standard AMM pools rather than its concentrated-liquidity (CLMM) pools, so Raydium candidates aren't valid LP targets.
+**Use `raydium-clmm`, not `raydium`.** Plain `raydium` is Raydium's constant-product AMM and has no concentrated-liquidity positions, so its pools aren't valid LP targets.
 </Warning>
 
 <Note>
-The loop's `risk_limits` block lists `min_wallet_sol_reserve` and `max_open_slots`, but Condor's risk engine doesn't recognize those fields and ignores them. Keep a SOL buffer in the wallet yourself, and use `slots` to limit positions.
+The loop's `risk_limits` block lists `min_wallet_sol_reserve` and `max_open_slots`, but Condor's risk engine doesn't recognize those fields and ignores them. `min_wallet_sol_reserve` (default 0.3 SOL) is enforced by the loop's own instructions, not the risk engine: below it the loop won't open a slot. `max_open_slots` is ignored; use `slots` to limit positions.
 </Note>
 
 ## Start the loop
@@ -94,7 +95,7 @@ The loop's `risk_limits` block lists `min_wallet_sol_reserve` and `max_open_slot
     </Note>
   </Step>
   <Step title="Run Once, then Loop">
-    **Run Once** runs one live tick, which can swap SOL and open a real position. When the result looks right, start again with **Loop**. Leave **Total Amount Quote** at its default; this loop sizes positions with `capital_per_slot`.
+    **Run Once** runs one live tick, which can swap SOL and open a real position. When the result looks right, start again with **Loop**. **Total Amount Quote** is this loop's budget in SOL (default 1), so set it deliberately, or set `capital_per_slot`.
   </Step>
 </Steps>
 
@@ -103,7 +104,7 @@ While it runs, the **Now**, **Runs**, **Fleet** and **Playbook** tabs work as de
 ## Stop it
 
 <Warning>
-**Stop** ends the loop but leaves every LP position open. Nothing applies the take-profit, stop-loss or out-of-range exits until you start the loop again; the next session adopts the running LP positions. Run Once positions are never adopted. Close the positions before you stop, or stop them yourself afterwards: on the **DEX** page, click a position under **Your LP positions** to open its pool, then use **Stop executor** in the executors panel below the chart.
+**Stop** ends the loop but leaves every LP position open. The loop no longer applies its take-profit, stop-loss or out-of-range exits until you start it again, though each position keeps its `autonomous_exit_margin_pct` backstop limits; the next session adopts the running LP positions. Run Once positions are never adopted. Close the positions before you stop, or stop them yourself afterwards: on the **DEX** page, click a position under **Your LP positions** to open its pool, then use **Stop executor** in the executors panel below the chart.
 </Warning>
 
 | You want to | Do this |

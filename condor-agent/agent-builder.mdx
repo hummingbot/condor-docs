@@ -5,12 +5,14 @@ description: "How Condor's agent_builder skill creates trading agents, from a de
 
 `agent_builder` is a skill that ships with the Condor assistant. When you ask Condor to create, edit, test, launch, monitor or delete a trading agent, it follows this skill. It works the same in the Workspace chat and in Telegram.
 
-The skill has two paths:
+The skill has two paths, and a few ways to skip both:
 
 | You bring | Path |
 |---|---|
 | An idea: "I want an agent for X" | **A: Build from a description.** Minimal first, then add pieces. |
 | A folder of instructions, controllers, configs or scripts | **B: Build from a folder.** Inventory, discuss, plan, then build. |
+| An exported agent file | Neither. Condor imports it (`manage_agents` `import`) and its routines and skills arrive switched off. |
+| An agent someone published on Botcamp | Neither. Install it from the [Agent Hub](/condor-agent/cloning-and-publishing-agents). Chat can't install it for you. |
 | One controller for an agent that already exists | Neither. Condor follows the shared `controller_sources` skill. |
 
 Condor labels each message with the step it is on, for example `[B2 — Discuss]`, so you can tell where you are.
@@ -177,7 +179,7 @@ Ask Condor, or use the agent page in the Workspace (`/agents/<slug>`). The skill
 | Read or edit an agent | `manage_agents` `get` / `update` |
 | Delete an agent | `manage_agents` `delete`. Refused while the agent owns loops (delete them first with `manage_loops` `delete`) and always refused for an agent that ships with Condor. |
 
-`manage_agents` `publish` copies a local agent into the `agents/` folder that ships with Condor, so it can be committed. It is admin only, and the skill mentions it but doesn't do it unless you ask.
+`manage_agents` `publish` copies a local agent into the `agents/` folder that ships with Condor, so it can be committed. It is admin only, and the skill mentions it but doesn't do it unless you ask. `publish_hub` uploads an agent to Botcamp instead. It is also admin only, asks you to confirm, and uses the token from **Settings → Agents**.
 
 ## Rules the skill follows
 

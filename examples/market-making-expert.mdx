@@ -39,7 +39,7 @@ Every **120 seconds** by default, the agent:
 2. **Decides.** It chooses one of **DEPLOY**, **UPDATE**, **HOLD** or **STOP**, and picks spreads, inventory band and take-profit for the regime.
 3. **Acts.** It writes a `pmm_mister` config and deploys a bot named after the base asset (for example `SOL-mm`), or updates the running bot's config.
 
-Every bot deploy must declare a loss cap (`max_global_drawdown_quote`). The bot stops itself when its losses reach it. The [risk gate](/trading-agents/architecture#risk-engine) refuses deploys without one.
+The PMM Mister Operator always deploys with a loss cap, `max_global_drawdown_quote` (default `100`, set in the loop's `default_config`). The bot stops itself when its losses reach it. The [risk gate](/trading-agents/architecture#risk-engine) refuses a cap at or above the capital the bot trades.
 
 ## Start the loop
 
@@ -66,12 +66,12 @@ Every bot deploy must declare a loss cap (`max_global_drawdown_quote`). The bot 
     | **Server** | Your Hummingbot API server |
     | **Total Amount Quote** | Capital for the bot, in the quote asset. Start small, for example `100`. |
     | **Frequency (sec)** | Seconds between ticks. The default `120` is fine. |
-    | **Max Position ($)** | The most exposure the session may hold. The loop also uses this as the bot's loss cap. |
+    | **Max Position ($)** | The most exposure the session may hold. Default `500`. |
     | **Max Executors** | Leave at `10` |
     | **Max Drawdown %** | Pauses the loop at this drawdown. `-1` turns it off. |
 
     <Warning>
-    **Set Max Position no higher than the loss you would accept.** The loop passes Max Position to the bot as its loss cap, and the default (600) is larger than the default capital (500). Setting **Total Amount Quote** and **Max Position** to the same small number, such as `100`, keeps both bounded.
+    **The loss cap is separate from Max Position.** It is `max_global_drawdown_quote` in the loop's `default_config` (default `100`). If you lower **Total Amount Quote** to `100`, also lower `max_global_drawdown_quote` in the **Playbook** tab, because a cap at or above the capital the bot trades is refused.
     </Warning>
   </Step>
   <Step title="Do a Dry Run">

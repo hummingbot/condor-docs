@@ -41,7 +41,7 @@ The result is an agent that *thinks* like a discretionary trader but *acts* like
 Agents never place orders directly. The risk gate always refuses `place_order`. An agent trades in one of two ways:
 
 - **Executors.** It creates Hummingbot executors (position, grid, DCA, order or LP) with the `create_*_executor` tools.
-- **Controller-based bots.** It deploys and retunes a Hummingbot bot that runs a controller, with `manage_bots`. Every deploy must declare a loss cap (`max_global_drawdown_quote`) no larger than the session's `max_position_size_quote`. See the [Market Making Expert](/examples/market-making-expert) for a loop that works this way.
+- **Controller-based bots.** It deploys and retunes a Hummingbot bot that runs a controller, with `manage_bots`. A deploy may declare a loss cap (`max_global_drawdown_quote`). Leaving it out deploys with no platform-side cap. A cap you set can't exceed the session's `max_position_size_quote`, and must be below the capital the bot trades. See the [Market Making Expert](/examples/market-making-expert) for a loop that works this way.
 
 ## Ownership through controller_id
 

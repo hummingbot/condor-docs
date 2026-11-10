@@ -60,7 +60,6 @@ The [shipped agents](/examples/overview) carry their own routines in `agents/<sl
 
 | Agent | Routines |
 |---|---|
-| Adaptive Grid Trader | `baseline_7d`, `hourly_mtf_check`, `position_mode_check` |
 | Directional Trader | `ema_research_charts` |
 | Fundamental Analyst | `defi_protocol_snapshot`, `peer_comparison`, `traditional_company_snapshot` |
 | Market Making Expert | `hip3_market_scanner`, `market_analyzer`, `mm_dashboard` |
@@ -82,7 +81,7 @@ The [shipped agents](/examples/overview) carry their own routines in `agents/<sl
 |---|---|
 | Condor chat and every agent | `.condor/agents/_shared/routines/` |
 | One agent | `.condor/agents/<slug>/routines/` |
-| Condor chat only | `routines/` |
+| Condor chat only | `.condor/agents/condor/routines/` |
 
 You don't need to restart Condor. New and edited files are picked up the next time routines are listed. See [Creating Routines](/routines/creating-routines).
 

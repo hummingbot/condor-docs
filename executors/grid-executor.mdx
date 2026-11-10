@@ -77,7 +77,7 @@ The Hummingbot API accepts `limit_price: 0`, which turns the safety stop off. Th
 | `level_id`, `account_name`, `controller_id`, `save_as_default` | No | As for the other create tools. `controller_id` defaults to `main`; an agent passes its session ID. |
 
 <Warning>
-**Check your saved grid defaults.** Condor merges your saved executor defaults under every create call. The defaults file Condor writes on first use already contains grid values, including `keep_position: true`, `take_profit: 0.0002`, `max_open_orders: 15`, `activation_bounds: 0.001`, `order_frequency: 5`, `max_orders_per_batch: 1` and `coerce_tp_to_step: true`. Anything you don't pass in the call comes from there, not from the backend defaults in the table above. Read it with `executor_defaults(action="get")` and change it with `action="save"`; `reset` keeps the values that are already there. See [Saved defaults](/executors/overview#saved-defaults).
+**Check your saved grid defaults.** Condor merges your saved executor defaults under every create call. The defaults file Condor writes on first use already contains grid values, including `keep_position: true`, `take_profit: 0.0002`, `max_open_orders: 15`, `activation_bounds: 0.001`, `order_frequency: 5`, `max_orders_per_batch: 1`, `coerce_tp_to_step: true`, `min_spread_between_orders: 0.0001`, `min_order_amount_quote: 6` and `LIMIT_MAKER` for both `open_order_type` and `take_profit_order_type`. Anything you don't pass in the call comes from there, not from the backend defaults in the table above. Read it with `executor_defaults(action="get")` and change it with `action="save"`; `reset` keeps the values that are already there. See [Saved defaults](/executors/overview#saved-defaults).
 </Warning>
 
 ## How the levels are built

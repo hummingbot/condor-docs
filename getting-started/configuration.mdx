@@ -75,7 +75,7 @@ How to choose and set up a model is covered in [LLM Integration](/llm-integratio
 
 | Variable | Default | What it does |
 |----------|---------|--------------|
-| `COINGECKO_API_KEY` | unset | A paid CoinGecko API key. With it, pool and market data use CoinGecko's paid API and a higher rate limit. Without it, Condor uses the free public API. If the paid API rejects the key, Condor goes back to the public API |
+| `COINGECKO_API_KEY` | unset | A CoinGecko **Analyst** (or higher) API key. With it, pool and market data use CoinGecko's paid API, at about 500 requests/min instead of about 30/min without a key. A free Demo key isn't accepted. If CoinGecko rejects the key, Condor logs an error and falls back to the keyless public API until restart |
 
 ## Retention and limits
 

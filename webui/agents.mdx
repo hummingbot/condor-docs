@@ -26,6 +26,8 @@ The left rail lists who you can talk to and what you already said.
 - **Live strip.** The line at the top shows what is looping. It reads **Nothing looping**, **\<agent\> live** or **N live**, plus the number of running background tasks. Click it to open the running agent's page, or the Execution panel when nothing is looping.
 - **Agents.** **Condor** is the general trading assistant. Below it are the expert agents, such as the Market Making Expert, plus any agent you build (see [Agent Builder](/condor-agent/agent-builder)). A green dot means the agent has a loop running. Click an agent to talk to it, or click **+** on its row to start a new chat with it.
 - **Conversations.** Your chat history, grouped by **Today**, **Yesterday** and **Earlier**. Each row shows the agent, the last message and a **Telegram** tag if the chat started in Telegram. Hover a row to rename, share or delete it.
+- **Agent Hub.** The card pinned to the foot of the rail opens the [Agent Hub](/condor-agent/cloning-and-publishing-agents), where you browse agents published on Botcamp and publish your own. When the rail is collapsed it is a globe icon.
+- **Agent rows.** A **⋯** menu on each row has **Open workspace** and **Delete…**. Delete is unavailable while the agent has loops running, and a **New** badge marks an agent cloned from Botcamp until you first open it.
 
 Click the collapse icon to shrink the rail to icons. On a narrow screen, the rail opens from a button above the chat.
 
@@ -35,7 +37,7 @@ Each live session has a tab above the chat. An agent can keep answering in one t
 
 ## The chat
 
-Before you send anything, the page shows **Ask Condor** (or the agent's name) with a model picker and a few suggested questions.
+Before you send anything, the page shows **Ask Condor** (or the agent's name) with a model picker and up to four suggested questions for an agent (three for Condor), topped up with ones Condor has learned you ask.
 
 Each agent reply has **Thought** and **Used N tools** sections. Expand them to see the agent's reasoning and the tool calls it made.
 
@@ -106,6 +108,8 @@ You can't switch the model or server while the agent is answering.
 
 For how agents, loops, skills and routines fit together, see [Agent architecture](/trading-agents/architecture).
 
+To install an agent someone else built instead of building one, see the [Agent Hub](/condor-agent/cloning-and-publishing-agents).
+
 ## The agent page
 
 Each agent has its own page at `/agents/<slug>`, opened from **Workspace** in the Agent panel or from the live strip. That is where you start, watch and stop the agent's loops and read each run.
@@ -114,11 +118,13 @@ Each agent has its own page at `/agents/<slug>`, opened from **Workspace** in th
   <img src="/images/webui/agent-page.jpg" alt="The Market Making Expert's agent page with a loop selected and the Now, Runs, Fleet and Playbook tabs" />
 </Frame>
 
+The header has **Open chat**, **Export** (downloads the agent as one file), **Publish** (sends it to the Agent Hub after you review what will be uploaded) and **Delete**. Delete is disabled while the agent has loops running.
+
 See [Agent Loops](/getting-started/sessions) for how to use it, and [Guide: Market Making Expert Agent](/examples/market-making-expert) for a full example.
 
 ## Quick chat on other pages
 
-On every page except **Agents**, a chat button sits in the bottom-right corner. It opens a small chat that knows which page you are on, so you can ask about what you're looking at. On an agent's page it talks to that agent. Otherwise it talks to Condor. The expand button moves the conversation to the full Agents page.
+On every page except **Agents** and the **Agent Hub**, a chat button sits in the bottom-right corner. It opens a small chat that knows which page you are on, so you can ask about what you're looking at. On an agent's page it talks to that agent. Otherwise it talks to Condor. The expand button moves the conversation to the full Agents page.
 
 Press **⌘K** (Mac) or **Ctrl+K** (Windows and Linux) on any page to go to the Agents page.
 

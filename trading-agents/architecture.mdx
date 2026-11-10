@@ -266,7 +266,7 @@ The risk gate also always refuses:
 
 - **Direct orders:** `place_order`. Agents trade through executors and bots.
 - **Other sessions' executors:** creating executors that don't carry this session's ID, and stopping executors owned by another session. The exception is executors adopted from a stopped session of the same loop.
-- **Uncapped bots:** a bot deploy without `max_global_drawdown_quote`, or with one above `max_position_size_quote`.
+- **Over-sized bots:** a bot deploy whose declared `max_global_drawdown_quote` is above `max_position_size_quote` or at or above the capital it trades, or whose controllers would trade more than the session's remaining position allowance.
 - **Anything in a Dry Run:** every action that would change state, plus running code and routines.
 
 <Note>

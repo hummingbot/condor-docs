@@ -23,7 +23,8 @@ Who can run a routine depends on which folder it's in. `<condor>` is the folder 
 
 | Folder | Who can run it | Who writes it |
 |---|---|---|
-| `<condor>/routines/` | The Condor chat assistant, the Routines page and Telegram `/routines`. **Agents can't.** | Shipped with Condor. Condor's chat writes new routines here by default. |
+| `<condor>/routines/` | The Condor chat assistant, the Routines page and Telegram `/routines`. **Agents can't.** | Shipped with Condor. Condor's chat doesn't write here. |
+| `<condor>/.condor/agents/condor/routines/` | The Condor chat assistant | Condor's chat writes new routines here by default. |
 | `<condor>/.condor/agents/_shared/routines/` | Condor chat **and every agent** | You, or Condor's chat when it publishes a routine as shared |
 | `<condor>/agents/_shared/routines/` | Condor chat and every agent | Shipped with Condor |
 | `<condor>/.condor/agents/<slug>/routines/` | That agent only | You, or the agent itself |
@@ -36,7 +37,7 @@ To give a routine to every agent, put it in `.condor/agents/_shared/routines/`. 
 When two folders hold a routine with the same name, the more specific one wins:
 
 - An agent's own routine shadows a shared routine with the same name.
-- For the chat, a routine in the top-level `routines/` shadows a shared one.
+- For the chat, a routine in `.condor/agents/condor/routines/` shadows a shared or shipped one.
 - A routine in `.condor/agents/` shadows the shipped copy in `agents/`.
 
 To change a shared routine for one agent only, create a routine with the same name in that agent's `routines/` folder. See [Architecture](/trading-agents/architecture) for how agent folders work.
@@ -127,6 +128,8 @@ When an agent runs a loop, its prompt lists every routine it can run, with each 
 
 Condor checks the routine folders each time it lists routines, and reloads only files whose modification time changed. A new or edited file shows up the next time you open the Routines page, open `/routines` in Telegram, or an agent lists its routines.
 
+Routines inside an agent you imported, for example from the Agent Hub, stay pending until you allow them in that agent's **Routines** tab. Routines you create yourself load as above.
+
 Telegram's **🔄 Reload** button forces a full reload. Use it to retry a file that failed to load.
 
 ## Let Condor write routines
@@ -138,7 +141,7 @@ Create a routine that checks funding rates on binance_perpetual for the
 top 20 pairs by volume and lists any rate above 0.01%.
 ```
 
-Condor saves routines it writes to the top-level `routines/` folder. To make one available to every agent, ask Condor to publish it as **shared**, which saves it to `.condor/agents/_shared/routines/`. An agent that writes a routine saves it to its own `routines/` folder.
+Condor saves routines it writes to `.condor/agents/condor/routines/`, which git ignores. To make one available to every agent, ask Condor to publish it as **shared**, which saves it to `.condor/agents/_shared/routines/`. An agent that writes a routine saves it to its own `routines/` folder.
 
 ## Next steps
 

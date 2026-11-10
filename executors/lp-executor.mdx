@@ -43,8 +43,8 @@ This opens a two-sided position between 150 and 170, and closes it if the price 
 
 | Parameter | Required | Meaning |
 |---|---|---|
-| `connector_name` | Yes | The **network**, not the DEX. For example `solana-mainnet-beta`. |
-| `lp_provider` | Yes | The DEX and trading type as `dex/clmm`: `meteora/clmm`, `orca/clmm` or `raydium/clmm` |
+| `connector_name` | Yes | The **network**, not the DEX: `solana-mainnet-beta`, `ethereum-mainnet`, `arbitrum-one`, `base-mainnet` or `binance-smart-chain`. |
+| `lp_provider` | Yes | The DEX and trading type as `dex/clmm`: `meteora/clmm`, `orca/clmm` or `raydium/clmm` on Solana; `uniswap/clmm` or `pancakeswap/clmm` on EVM networks |
 | `trading_pair` | Yes | Token pair, for example `SOL-USDC` |
 | `pool_address` | Yes | The pool's address, from `explore_dex_pools` |
 | `lower_price` / `upper_price` | Yes | The position's range. `lower_price` must be below `upper_price`. |

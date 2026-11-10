@@ -24,7 +24,7 @@ Telegram-only hooks (`handle_callback`, `handle_message`, `MESSAGE_STATES`, `cle
 |---|---|
 | Condor chat and every agent | `.condor/agents/_shared/routines/` |
 | One agent | `.condor/agents/<slug>/routines/` |
-| Condor chat only | `routines/` |
+| Condor chat only | `.condor/agents/condor/routines/` |
 
 All paths are relative to the folder you installed Condor into. Create the folder if it doesn't exist. File names must be valid Python module names, such as `momentum_scanner.py`. Files that start with `_` are skipped in agent and shared folders.
 
@@ -209,7 +209,7 @@ Create a routine that ranks the top 20 binance_perpetual pairs by 24h
 volume and shows each pair's 1h ATR as a percent of price.
 ```
 
-Condor writes the file with `manage_routines(action="create_routine")`, checks that it loads, and runs it to test it. It saves to `routines/` unless you ask for a shared routine, which goes to `.condor/agents/_shared/routines/`. An agent asked to write a routine saves it to its own `routines/` folder.
+Condor writes the file with `manage_routines(action="create_routine")`, checks that it loads, and runs it to test it. It saves to `.condor/agents/condor/routines/` unless you ask for a shared routine, which goes to `.condor/agents/_shared/routines/`. An agent asked to write a routine saves it to its own `routines/` folder.
 
 ## Best practices
 

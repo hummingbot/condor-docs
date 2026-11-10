@@ -33,7 +33,7 @@ Select a routine and use the buttons in the header:
 | **Notify** | Sends the report to Telegram chats after each run. Add chat IDs, choose **On success only**, **Always (success or error)** or **On error only**, then **Save**. |
 | **Run** | Runs the routine with the current config |
 | **Schedule** | Runs it on a repeating interval: every 1m, 5m, 15m, 30m, 1h, 6h, 1d or 1w. Not shown for continuous routines. |
-| **Run All** | Runs every routine in the current list, one after another, with default configs |
+| **Run All** | Runs every routine in the current list one after another, using each routine's saved config (or its defaults). Failures are skipped. Only shown when the list has more than one routine |
 
 **Report** and **Output** switch between the routine's saved reports and the text or table its last run returned.
 

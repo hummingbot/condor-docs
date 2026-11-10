@@ -8,13 +8,13 @@ description: "Configure the selected Hummingbot API server, Gateway, keys, LLM e
 | Group | Tabs |
 |---|---|
 | **Server · \<name\>** | Hummingbot API, Gateway, Keys and Wallets |
-| **Condor** | Servers, LLM Endpoints, Voice & AI |
+| **Condor** | Servers, Agents, LLM Endpoints, Voice & AI |
 | **Account** | Notifications, Privacy |
 | **Admin** | Admin, Updates |
 
 The **Server** group applies to the server selected in the top bar, and its heading shows that server's name. The **Admin** group only appears for Condor's admin.
 
-Each tab has its own link: `/settings?tab=<key>`, where the key is `api`, `gateway`, `keys`, `servers`, `llm`, `voice`, `notifications`, `privacy`, `admin` or `updates`. Without a `tab`, Settings opens on **Servers**.
+Each tab has its own link: `/settings?tab=<key>`, where the key is `api`, `gateway`, `keys`, `servers`, `agents`, `llm`, `voice`, `notifications`, `privacy`, `admin` or `updates`. Without a `tab`, Settings opens on **Servers**.
 
 <Note>
 **Owner-only actions.** Each server has one owner. Others can be given **trader** access in [Admin](#admin). A trader can read a server's state and trade on it. Changing the server's configuration needs the owner: keys and wallets, Gateway deploy, restart and stop, RPC settings, bot defaults and the API upgrade. For anyone else, those controls are disabled. Admins can do everything.
@@ -87,6 +87,12 @@ To check a server by hand, call its root endpoint:
 ```bash
 curl -u YOUR_USERNAME:YOUR_PASSWORD http://localhost:8000/
 ```
+
+## Agents
+
+**Import an agent** from a file, or **Export** any agent as one file. An agent travels as a single `.condor-agent.json` that carries its `AGENT.md`, skills, routines, controllers and loops. Memory, journals, session history and the server pin stay behind. When you import, Condor shows you what is in the file first, and the agent's routines and skills arrive switched off until you switch them on.
+
+Admins also see their **Botcamp account** here: who this install is connected as, the token's scopes and **Disconnect**. To browse and install agents published on Botcamp, use the [Agent Hub](/condor-agent/cloning-and-publishing-agents).
 
 ## LLM Endpoints
 

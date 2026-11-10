@@ -30,9 +30,9 @@ Each session runs on a **profile**. The profile depends on who is in the seat:
 
 | Profile | Seat | Hummingbot API tools | Condor tools | Total |
 |---|---|---|---|---|
-| `tick` | A loop tick, running unattended | Trading tools (27) | Common tools (10) | 37 |
-| `agent` | A chat with a specific agent, or a background copy of one | Trading + liquidity tools (29) | Common + orchestration tools (14) | 43 |
-| `full` | The Condor chat itself, on a server you own | Trading + liquidity + admin tools (31) | Common + orchestration tools (14) | 45 |
+| `tick` | A loop tick, running unattended | Trading tools (28) | Common tools (10) | 38 |
+| `agent` | A chat with a specific agent, or a background copy of one | Trading + liquidity tools (30) | Common + orchestration tools (14) | 44 |
+| `full` | The Condor chat itself, on a server you own | Trading + liquidity + admin tools (32) | Common + orchestration tools (14) | 46 |
 
 - **Trading tools** cover everything a tick needs: portfolio, market data, executors, swaps, bots and controllers.
 - **Liquidity tools** (`manage_amm`, `manage_clmm`) move liquidity directly, outside an executor. A tick doesn't get them.
@@ -112,6 +112,7 @@ Each `create_*_executor` tool takes an optional `controller_id`, the tag that ow
 | `quote_swap` | Price a DEX swap through Gateway. Free, signs nothing | all |
 | `execute_swap` | Sign and submit a one-shot DEX swap. Spends funds | all |
 | `get_swap_status` | Look up a submitted swap by its transaction hash | all |
+| `resolve_swap` | Exit a swap stuck in SUBMITTED that can't be verified | all |
 | `search_swaps` | Query swap history with filters | all |
 
 ### Bots and controllers
@@ -166,10 +167,10 @@ When Condor starts the server, `configure_server` can only show the current conn
 
 | Tool | What it does | Profiles |
 |---|---|---|
-| `delegate` | Hand work to another agent: `start` runs it detached, `ask` blocks for its answer | all |
-| `manage_agents` | Create and edit agent identities (`AGENT.md`) | `agent`, `full` |
+| `delegate` | Hand work to another agent: `start` runs it detached, `ask` blocks for its answer, plus `list`, `get` and `stop` | all |
+| `manage_agents` | Create, edit, delete, publish, export, import and upgrade agents, and browse the Botcamp hub. Installing from the hub is done in the [Agent Hub](/condor-agent/cloning-and-publishing-agents), not from chat | `agent`, `full` |
 | `manage_loops` | Create and edit loops: the playbook an agent follows each tick | `agent`, `full` |
-| `control_agent` | Run and steer live agent instances: start, stop, pause, resume | `agent`, `full` |
+| `control_agent` | Run and steer live agent instances: list, start, stop, pause, resume, shutdown, and get_state / set_state for per-agent cursors | `agent`, `full` |
 | `get_available_models` | List every model and provider an agent can currently run on | `agent`, `full` |
 
 ### Servers and notifications
